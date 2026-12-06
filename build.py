@@ -8,6 +8,7 @@ import subprocess
 import tempfile
 from zipfile import ZIP_DEFLATED, ZipFile
 from finish import DESCRIPTION, MODEL_TITLE, prepare
+from geometry import fit
 
 ROOT=Path(__file__).resolve().parent
 VEH="vehicles/santafek/"
@@ -49,6 +50,7 @@ def build(donor, game, output, plate="AB24 CDE", font=None, chart=None):
                 gain=block and re.search(r'"mainGain"\s*:\s*(-?[\d.]+)',block[1])
                 if not gain or float(gain[1])!=expected:
                     raise ValueError("Incompatible donor audio definition: "+field)
+            fit(original, source, car, PRESET)
             from PIL import Image
             with Image.open(ROOT/"previews"/"uk-premium.jpg") as preview:
                 preview.save(car/(PRESET+".png"))
@@ -60,7 +62,7 @@ def build(donor, game, output, plate="AB24 CDE", font=None, chart=None):
         shutil.copy2(ROOT/"previews"/"uk-premium.jpg",metadata/"images"/"uk-premium.jpg")
         (metadata/"info.json").write_text(json.dumps({
             "title":MODEL_TITLE,"tag_line":"UK Premium plug-in hybrid in Terracotta Orange Solid (ZGE)",
-            "authors":["Santa Fe UK project contributors"],"version_string":"0.3.0",
+            "authors":["Santa Fe UK project contributors"],"version_string":"0.4.0",
             "category_title":"Configurations","message":DESCRIPTION+" Requires the KWS 2024 Santa Fe base vehicle.",
             "via":"https://github.com/sdjayna/santa-fe-uk-beamng"
         },indent=2),encoding="utf-8")

@@ -1,6 +1,22 @@
 # Vehicle validation
 
-BeamNG 0.40.6.0 loaded the UK 2025 selector, named ZGE paint and right-hand driver camera on the private Bussage level. The vehicle physics reported six forward gears, 13.8 kWh and four 325 mm brake discs. Each tyre's configured radius was 368.75 mm. The four tyre tread centres in rest coordinates gave 1,750 mm front track, 1,810 mm rear track and 2,770 mm wheelbase. Hyundai's 20-inch figures are 1,637 mm, 1,647 mm and 2,815 mm respectively. The sum of configured node weights was 1,791.34 kg. That diagnostic uses node definitions, so a settled mass measurement including fluids and other runtime contributions is still needed. [Hyundai MY25 UK handbook, vehicle dimensions](https://dmassets.hyundai.com/is/content/hyundaiautoever/SANTA_FE_My25_PHEVpdf)
+BeamNG 0.40.6.0 loaded the UK 2025 selector, named ZGE paint and right-hand driver camera on the private Bussage level. The vehicle physics reported six forward gears, 13.8 kWh and four 325 mm brake discs. Each tyre's configured radius was 368.75 mm. A settled mass measurement including fluids and other runtime contributions is still needed.
+
+## UK body and running gear
+
+| Dimension | Donor | Fitted UK preset | Measurement |
+| --- | ---: | ---: | --- |
+| Body shell width | 2,062 mm | 1,900 mm | Transformed body mesh vertices in the installed archive |
+| Extended mirror span | 2,348 mm | 2,206 mm | Outside tips of both transformed mirror meshes |
+| Front track | 1,750 mm | 1,637 mm | Front tyre tread centres from the loaded JBeam |
+| Rear track | 1,810 mm | 1,647 mm | Rear tyre tread centres from the loaded JBeam |
+| Wheelbase | 2,770 mm | 2,815 mm | Longitudinal distance between the loaded front and rear tyre centres |
+
+The mirror collision nodes were moved with their housings. The wheel centres moved inwards by 56.5 mm on each front corner and 81.5 mm on each rear corner. Both axles moved 22.5 mm away from the centre of the wheelbase. This uses Hyundai's published dimensions for the 20-inch setup and the 2,206 mm market reference for extended mirrors. Loaded tyre centres describe the rest geometry. Wheel alignment through suspension travel and the full-lock turning circle require separate measurements. [Hyundai Motor Europe technical data](https://www.hyundai.news/newsroom/dam/eu/press-kits/20240807_press_kit_santa_fe/20240823-technical-data-santa-fe.pdf) · [Hyundai Baltic MY25 dimension drawing](https://cdn.modera.org/original/w/v152646478/upload/Pricelists/2025/01/santa-fe_kainos_lt.pdf#page=3)
+
+On the private Bussage and Chalford map, the fitted Santa Fe completed 76 m in the left lane on The Hawthorns at up to 13.7 mph. It then covered 48 m on Knapp Lane at up to 10.7 mph, crossing under both decks and exiting the south portal. The two low-speed runs used scripted throttle, brake and steering inputs. BeamNG recorded zero external damage flags on both. The parked car's exterior capture showed the body, mirrors, wheels and front plate in place. Its right-hand driver camera loaded. The donor's existing underbody mesh warnings for the intercooler and transmission still appeared in the log.
+
+## Other checks
 
 | System | Baseline | Repeatable driving check |
 | --- | --- | --- |
@@ -12,4 +28,3 @@ BeamNG 0.40.6.0 loaded the UK 2025 selector, named ZGE paint and right-hand driv
 | Dimensions and mass | The preset uses 255/45 R20 tyres and seven-seat trim. | Check loaded wheelbase, track, tyre diameter and mass distribution. Use these to interpret steering and ride measurements. |
 
 On a public road, an optional passenger-run recording can provide a normal-trip reference. Closed-course manoeuvres or simulator tests are appropriate for full-lock and repeatable braking measurements. Hyundai's UK specifications are the reference for manufacturer targets. [UK technical data](https://www.hyundai.news/newsroom/dam/uk/press-kits/hyundai-uk-santa-fe-technical-specifications-0824.pdf)
-

@@ -4,15 +4,17 @@
 
 Build the UK-market, seven-seat 1.6T 253 PS Premium in Terracotta Orange Solid (ZGE). It has a right-hand driver camera, mph instruments, 4160 × 880 UK plates, six-speed automatic and simulated 13.8 kWh plug-in hybrid. See the [2025 specification and measured differences](VEHICLE_SPEC.md).
 
+The builder fits the body shell and mirrors, their chassis nodes and the 20-inch wheel mounts to the UK model dimensions. The resulting preset has a 1,900 mm shell, 2,206 mm extended mirror span, 1,637 mm front track, 1,647 mm rear track and a 2,815 mm wheelbase. [BeamNG driving and measurement results](VALIDATION.md)
+
 ## Build and install
 
 1. Obtain the KWS 2024 Santa Fe vehicle archive containing `vehicles/santafek/`. Install that ZIP as a BeamNG mod.
-2. Download the source release and extract it. Install Python 3.10 or later, Pillow and Node.js 22 or later.
+2. Download the source release and extract it. Install Python 3.10 or later, Pillow, NumPy and Node.js 22 or later.
 3. From the extracted directory, run the commands below, substituting your local paths. The builder creates a second ZIP.
 4. Place the second ZIP in the current BeamNG user folder's `mods` directory. Enable both archives. Open the Santa Fe and choose **Premium 1.6T 253 PS Plug-in Hybrid 4WD 6AT (7 seats, UK, 2025)**. Select **Driver** for the right-hand seat.
 
 ```powershell
-python -m pip install Pillow
+python -m pip install Pillow numpy
 python build.py "C:\Downloads\santa-fe-2024.zip" "C:\Program Files (x86)\Steam\steamapps\common\BeamNG.drive" "santa-fe-uk-phev.zip" --plate "AB24 CDE"
 ```
 
