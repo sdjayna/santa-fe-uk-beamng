@@ -62,7 +62,7 @@ def build(donor, game, output, plate="AB24 CDE", font=None, chart=None):
         shutil.copy2(ROOT/"previews"/"uk-premium.jpg",metadata/"images"/"uk-premium.jpg")
         (metadata/"info.json").write_text(json.dumps({
             "title":MODEL_TITLE,"tag_line":"UK Premium plug-in hybrid in Terracotta Orange Solid (ZGE)",
-            "authors":["Santa Fe UK project contributors"],"version_string":"0.4.0",
+            "authors":["Santa Fe UK project contributors"],"version_string":"0.4.1",
             "category_title":"Configurations","message":DESCRIPTION+" Requires the KWS 2024 Santa Fe base vehicle.",
             "via":"https://github.com/sdjayna/santa-fe-uk-beamng"
         },indent=2),encoding="utf-8")

@@ -39,7 +39,29 @@ part('santafek_interior.jbeam','santafek_dash_wagon','santafek_dash_wagon','UK r
 part('santafek_steeringwheels.jbeam','santafek_steer','santafek_steer','UK steering wheel',meshRef);
 part('santafek_gauges.jbeam','santafek_gauges_imperial','skin_gauges','UK mph instruments',meshRef);
 part('santafek_interior.jbeam','santafek_seat_FL','santafek_seat_FL','Front seating with UK driver camera',s=>s.replace(/^[ \t]*\["dash",[^\r\n]+/m,'        ["driver", -0.449, 0.244, 1.34, 55, "f1rr","f2l","f3rr","f4rr","f4l",[], {"rightHandCamera":true,"rightHandDoor":true,"beamDeform":5001000,"beamStrength":"FLT_MAX"}],'));
-part('santafek_suspension_F.jbeam','santafek_steering','santafek_steering','UK steering rack (2.53 turns)',s=>s.replace(/"steeringWheelLock":510/g,'"steeringWheelLock":455.4'));
+function calibrateSteeringRack(source) {
+  // Calibrated on the loaded UK chassis against the 11.6 m kerb-to-kerb circle.
+  // The donor linkage needs slightly different travel at the two ends of the rack.
+  const leftTravel = 0.14994;
+  const rightTravel = 0.15300;
+  const hydros = /("fh6[rl]"\s*,\s*"fx5[rl]"\s*,\s*\{\s*)"factor"\s*:\s*(-?)0\.14\s*,\s*"steeringWheelLock"\s*:\s*510\b/g;
+  let matched = 0;
+  const fitted = source.replace(hydros, (_, row, negative) => {
+    matched++;
+    const shorten = negative ? rightTravel : leftTravel;
+    const extend = negative ? leftTravel : rightTravel;
+    const limits = {
+      inLimit: Number((1 - shorten).toFixed(5)),
+      outLimit: Number((1 + extend).toFixed(5)),
+      inputFactor: negative ? -1 : 1,
+      steeringWheelLock: 455.4
+    };
+    return row + JSON.stringify(limits).slice(1, -1);
+  });
+  if (matched !== 2) throw Error('Expected both original Santa Fe steering rack hydros');
+  return fitted;
+}
+part('santafek_suspension_F.jbeam','santafek_steering','santafek_steering','UK steering rack (2.53 turns)',calibrateSteeringRack);
 function hybridPetrol(s) {
   const curve='"torque":[["rpm","torque"],[0,0],[500,95],[850,142],[1000,165],[1500,211],[2500,211],[3500,212],[4500,193],[5000,182],[5500,170],[6000,145],[6500,102]],';
   return s.replace(/"torque":\[[\s\S]*?\n\s*\],/, curve)

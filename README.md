@@ -18,7 +18,7 @@ python -m pip install Pillow numpy
 python build.py "C:\Downloads\santa-fe-2024.zip" "C:\Program Files (x86)\Steam\steamapps\common\BeamNG.drive" "santa-fe-uk-phev.zip" --plate "AB24 CDE"
 ```
 
-The plate argument accepts a current-format UK registration. Drivers can choose their own locally. The cabin display uses mph. For the game's own UI select the British unit preset. Hyundai quotes 2.53 steering-wheel turns lock to lock and an 11.6 m turning circle. The preset defines 455.4° each side of centre. Road-wheel geometry and the real vehicle's sound need independent validation.
+The plate argument accepts a current-format UK registration. Drivers can choose their own locally. The cabin display uses mph. For the game's own UI select the British unit preset. The rack is calibrated to Hyundai's 2.53 steering-wheel turns and 11.6 m kerb-to-kerb turning circle. [Turning measurements](VALIDATION.md)
 
 Original project code and illustration are MIT licensed. The conversion reads the third-party vehicle and stock transmission on your machine. See [credits and redistribution](THIRD_PARTY.md) and [Hyundai UK technical data](https://www.hyundai.news/newsroom/dam/uk/press-kits/hyundai-uk-santa-fe-technical-specifications-0824.pdf).
 

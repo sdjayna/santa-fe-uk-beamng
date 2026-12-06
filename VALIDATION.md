@@ -12,16 +12,29 @@ BeamNG 0.40.6.0 loaded the UK 2025 selector, named ZGE paint and right-hand driv
 | Rear track | 1,810 mm | 1,647 mm | Rear tyre tread centres from the loaded JBeam |
 | Wheelbase | 2,770 mm | 2,815 mm | Longitudinal distance between the loaded front and rear tyre centres |
 
-The mirror collision nodes were moved with their housings. The wheel centres moved inwards by 56.5 mm on each front corner and 81.5 mm on each rear corner. Both axles moved 22.5 mm away from the centre of the wheelbase. This uses Hyundai's published dimensions for the 20-inch setup and the 2,206 mm market reference for extended mirrors. Loaded tyre centres describe the rest geometry. Wheel alignment through suspension travel and the full-lock turning circle require separate measurements. [Hyundai Motor Europe technical data](https://www.hyundai.news/newsroom/dam/eu/press-kits/20240807_press_kit_santa_fe/20240823-technical-data-santa-fe.pdf) · [Hyundai Baltic MY25 dimension drawing](https://cdn.modera.org/original/w/v152646478/upload/Pricelists/2025/01/santa-fe_kainos_lt.pdf#page=3)
+The mirror collision nodes were moved with their housings. The wheel centres moved inwards by 56.5 mm on each front corner and 81.5 mm on each rear corner. Both axles moved 22.5 mm away from the centre of the wheelbase. This uses Hyundai's published dimensions for the 20-inch setup and the 2,206 mm market reference for extended mirrors. Loaded tyre centres describe the rest geometry. Wheel alignment through suspension travel requires separate measurement. [Hyundai Motor Europe technical data](https://www.hyundai.news/newsroom/dam/eu/press-kits/20240807_press_kit_santa_fe/20240823-technical-data-santa-fe.pdf) · [Hyundai Baltic MY25 dimension drawing](https://cdn.modera.org/original/w/v152646478/upload/Pricelists/2025/01/santa-fe_kainos_lt.pdf#page=3)
 
 On the private Bussage and Chalford map, the fitted Santa Fe completed 76 m in the left lane on The Hawthorns at up to 13.7 mph. It then covered 48 m on Knapp Lane at up to 10.7 mph, crossing under both decks and exiting the south portal. The two low-speed runs used scripted throttle, brake and steering inputs. BeamNG recorded zero external damage flags on both. The parked car's exterior capture showed the body, mirrors, wheels and front plate in place. Its right-hand driver camera loaded. The donor's existing underbody mesh warnings for the intercooler and transmission still appeared in the log.
+
+## Full-lock turning circle
+
+BeamNG 0.40.6.0, Small Grid, dry and level. The 2025 UK preset drove more than 450° of heading change at each lock, averaging about 9.5 km/h. After the steering settled at 455.4°, the test sampled the front tyre shoulders in world coordinates. A least-squares circle fit to each shoulder's path gave the outer front tyre's swept diameter. Hyundai's reference is 11.6 m kerb to kerb. [Hyundai UK technical data](https://www.hyundai.news/newsroom/dam/uk/press-kits/hyundai-uk-santa-fe-technical-specifications-0824.pdf)
+
+| Full lock | Before calibration | Calibrated repeats |
+| --- | ---: | ---: |
+| Left | 11.93 m | 11.60 m, 11.60 m |
+| Right | 12.04 m | 11.60 m, 11.60 m |
+
+The rack travels 7.1% farther at left lock and 9.3% farther at right lock than the previous 0.14 travel factor. Separate limits compensate for the donor linkage's directional difference. The wheel reaches 455.4° each way. The wheel-path radius had a standard deviation of 17–24 mm within each verification lap.
+
+The calibrated rack completed the same two scripted drives on the private Bussage map. The test vehicle covered 74 m on The Hawthorns at up to 13.7 mph and 47 m on Knapp Lane at up to 10.7 mph, reaching the south side of the underpass. BeamNG recorded zero external damage flags during both runs.
 
 ## Other checks
 
 | System | Baseline | Repeatable driving check |
 | --- | --- | --- |
 | Driver steering input | 455.4° each side in the UK steering rack. Hyundai specifies 2.53 turns. | With linear input on the R5, compare physical rim angle to the cockpit wheel at centre, 45°, 90° and 180° in both directions. Check the virtual wheel graphic separately from road-wheel physics. |
-| Turning geometry | Hyundai lists 11.6 m turning diameter. In a static BeamNG test, 455.4° of rim travel produced roughly 35–37° at the front wheels. | Drive slowly on a flat surface at full lock in both directions. Fit a circle to the outer tyre's path over a complete lap. Then compare the response to 90° and 180° rim input. A stationary wheel angle alone cannot establish kerb-to-kerb diameter. |
+| Steering response | Full-lock sweep measured on a flat surface. | Compare the response at 90° and 180° rim input, and under suspension load. These checks help evaluate the movement through the rest of the steering range. |
 | Driver view | The live driver camera resolved on the right-hand side. | Set physical seat position and vertical FOV from monitor height and eye distance. Check steering-wheel height, dashboard horizon and mirror positions against the real car. |
 | PHEV and sound | The UK preset models a six-speed AWD hybrid with a 13.8 kWh battery. At 15% pedal on a charged stationary test car, petrol ignition was off. At 85% it restarted. | Compare electric pull-away, engine start, steady 30 mph cruise and kickdown with the same state of charge. Record EV, engine rpm, gear, speed and battery power alongside cabin audio. Compare the low-speed pedestrian warning separately from cabin sound. |
 | Braking | The controller blends regenerative braking with the donor brakes. | Compare lift-off deceleration, light braking and pedal progression on the same grade, with both a nearly full battery and a partly depleted one. |

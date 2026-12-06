@@ -11,7 +11,7 @@ This preset represents the fifth-generation, seven-seat UK Premium with the 253 
 | Transmission | Six-speed automatic, 4WD | Forward ratios 4.639, 2.826, 1.841, 1.386, 1.000, 0.772. Reverse 3.385, final drive 3.648. |
 | Wheels and tyres | 20 × 8.5J, 255/45 R20 | Tyre radius 368.75 mm, section width 255 mm, normal-load cold setting 35 psi per axle. Front and rear sliders operate independently. |
 | Brakes and fuel | 325 mm ventilated discs front and rear, 47-litre tank | UK brake parts and fuel tank. Brake friction and suspension compliance retain donor characteristics. |
-| Steering | Rack-mounted electric assistance, 2.53 turns, 11.6 m turning diameter | 455.4° each way. The R5 Pro preset uses 910° total. The factory assistance map and the driven turning circle still require measurement. |
+| Steering | Rack-mounted electric assistance, 2.53 turns, 11.6 m turning diameter | 455.4° each way with calibrated rack endpoints. The R5 Pro preset uses 910° total. The factory steering-assistance curve requires separate measurement. [Turning measurements](VALIDATION.md) |
 | Dimensions | Length 4,830 mm, wheelbase 2,815 mm, body 1,900 mm. Published 20-inch tracks 1,637 mm front and 1,647 mm rear. The mirror reference is 2,206 mm with mirrors extended. | The UK preset fits the body shell, mirror housings, chassis nodes and wheel mounts to these width, track and wheelbase targets. The fit preserves the bumper plate mounts and tyre section size. [Validation](VALIDATION.md) |
 | Performance reference | UK 0–62 mph in 9.3 seconds. EU WLTP electric range 54.2 km (33.7 miles). | Track acceleration, range, brake distance and full-lock circle under identical conditions before claiming a measured match. |
 
