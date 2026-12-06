@@ -2,6 +2,7 @@
 import argparse
 import json
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import tempfile
@@ -42,6 +43,11 @@ def build(donor, game, output, plate="AB24 CDE", font=None):
             jbeam=(car/"ukmx5_parts.jbeam").read_bytes().decode()
             if not any(line.lstrip().startswith('["driver", -0.449') and '"rightHandCamera":true' in line for line in jbeam.split("\n")):
                 raise ValueError("Missing active UK driver-camera row")
+            for field,expected in (("soundConfig",-16),("soundConfigExhaust",-12)):
+                block=re.search(r'"'+field+r'"\s*:\s*\{([^}]+)',jbeam)
+                gain=block and re.search(r'"mainGain"\s*:\s*(-?[\d.]+)',block[1])
+                if not gain or float(gain[1])!=expected:
+                    raise ValueError("Incompatible donor audio definition: "+field)
             from PIL import Image
             with Image.open(ROOT/"previews"/"uk-premium.jpg") as preview:
                 preview.save(car/(PRESET+".png"))

@@ -20,3 +20,7 @@ The plate argument accepts a current-format UK registration. Drivers can choose 
 
 Original project code and illustration are MIT licensed. The conversion reads the third-party vehicle and stock transmission on your machine. See [credits and redistribution](THIRD_PARTY.md) and [Hyundai UK technical data](https://www.hyundai.news/newsroom/dam/uk/press-kits/hyundai-uk-santa-fe-technical-specifications-0824.pdf).
 
+## Develop
+
+Run `python -m unittest discover -s tests -v` for the UK plate checks. With Lua 5.1 available, run `lua tests/hybrid.lua` to exercise EV drive, regenerative braking, petrol start and return to EV. GitHub Actions also checks both Node.js generators. See the [vehicle validation guide](VALIDATION.md) for the repeatable in-game checks.
+
