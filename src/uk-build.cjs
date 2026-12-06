@@ -1,0 +1,75 @@
+const fs=require('node:fs'),path=require('node:path');
+const w=__dirname, v=path.join(w,'vehicle-source'), out=path.join(w,'uk-package','vehicles','santafek');
+const name='UK Premium 1.6 T-GDi Plug-in Hybrid 4WD';
+const fileName='uk_premium_phev_4wd';
+const pc=JSON.parse(fs.readFileSync(path.join(v,'[KR] 2.5 Prestige AWD.pc')));
+const meshes=JSON.parse(fs.readFileSync(path.join(w,'uk-mesh-names.json'))).filter(m=>!m.includes('_seat_F'));
+const parts=[];
+function part(file,id,slot,label,edit){
+  const s=fs.readFileSync(path.isAbsolute(file)?file:path.join(v,file),'utf8');
+  const p=s.indexOf('\n"'+id+'"');
+  if(p<0)throw Error(id);
+  const tail=s.slice(p+1);
+  const end=tail.slice(1).search(/\r?\n"[\w.]+":\s*\{/);
+  let obj=(end<0?tail.replace(/\s*}\s*$/,''):tail.slice(0,end+1)).trim().replace(/,\s*$/,'');
+  const dest='ukmx5_'+id.replaceAll('.','_');
+  obj=obj.replace('"'+id+'"','"'+dest+'"').replace(/("name"\s*:\s*)"[^"]+"/,(_,p)=>p+JSON.stringify(label));
+  if(edit)obj=edit(obj);
+  if(!obj.endsWith('}'))throw Error('Invalid part boundary '+id);
+  parts.push(obj);
+  pc.parts[slot]=dest;
+  return dest;
+}
+function meshRef(obj){return obj.split('\n').map(line=>{
+  if(!line.trimStart().startsWith('['))return line;
+  const row = line.match(/^(\s*\[\s*")([^"]+)("\s*,\s*)(?:"([^"]+)"|(\[))/);
+  if(!row)return line;
+  const prop = /^(steering|brake|throttle|turnsignal|wipers|wheelspeed|rpm|fuel|oiltemp)$/.test(row[2]);
+  const m = prop ? row[4] : (row[5] ? row[2] : null);
+  if(meshes.includes(m))return line.replace('"'+m+'"','"ukmx5_'+m.replaceAll('.','_')+'"');
+  return line;
+}).join('\n');}
+function side(s){return s.replace(/(l+|r+)$/,a=>a[0]==='l'?'r'.repeat(a.length):'l'.repeat(a.length))}
+part('santafek_interior.jbeam','santafek_dash_wagon','santafek_dash_wagon','UK right-hand-drive dashboard',s=>meshRef(s).replace('["dsh5", 0.4','["dsh5", -0.4').replace(/(\["dsh5",\s*")(\w+)("\])/g,(_,a,id,b)=>a+side(id)+b).replace(/(^\s*\["(?:brake|throttle|turnsignal|wipers)"[^\n]+$)/gm,line=>line).split('\n').map(line=>{
+  if(/^\s*\["(?:hazard|esc|handbrake|start)", ""/.test(line)){
+    const vectors=[...line.matchAll(/\{"x":([-\d.]+)/g)]; const shift=vectors.at(-1);
+    if(shift && shift.index>0){const offset=1.0-Number(shift[1]);line=line.slice(0,shift.index)+line.slice(shift.index).replace(shift[0],'{"x":'+Number(offset.toFixed(4)));}
+  }
+  return line;
+}).join('\n'));
+part('santafek_steeringwheels.jbeam','santafek_steer','santafek_steer','UK steering wheel',meshRef);
+part('santafek_gauges.jbeam','santafek_gauges_imperial','skin_gauges','UK mph instruments',meshRef);
+part('santafek_interior.jbeam','santafek_seat_FL','santafek_seat_FL','Front seating with UK driver camera',s=>s.replace(/^[ \t]*\["dash",[^\r\n]+/m,'        ["driver", -0.449, 0.244, 1.34, 55, "f1rr","f2l","f3rr","f4rr","f4l",[], {"rightHandCamera":true,"rightHandDoor":true,"beamDeform":5001000,"beamStrength":"FLT_MAX"}],'));
+part('santafek_suspension_F.jbeam','santafek_steering','santafek_steering','UK steering rack (2.53 turns)',s=>s.replace(/"steeringWheelLock":510/g,'"steeringWheelLock":455.4'));
+function hybridPetrol(s) {
+  const curve='"torque":[["rpm","torque"],[0,0],[500,95],[850,142],[1000,165],[1500,211],[2500,211],[3500,212],[4500,193],[5000,182],[5500,170],[6000,145],[6500,102]],';
+  return s.replace(/"torque":\[[\s\S]*?\n\s*\],/, curve)
+    .replace('"maxRPM":7000','"maxRPM":6400').replace('"uiName":"Engine"','"uiName":"1.6 T-GDi"')
+    .replace(/("mainGain":\s*)-12\.5/, '$1-16').replace(/("mainGain":\s*)2\.5/, '$1-12')
+    .replace(/("lowShelfGain":\s*)3,/, '$1-2,').replace(/("lowShelfGain":\s*)-12,/, '$1-18,')
+    .replace(/("highShelfGain":\s*)7,/, '$1-2,')
+    .replace(/("(?:instant|sustained|shift)AfterFireVolumeCoef":\s*)[\d.]+/g, (_,key)=>key+'0')
+    .replace(/("(?:starterVolume(?:Exhaust)?|shutOffVolume(?:Engine|Exhaust))":\s*)0\.76/g, (_,key)=>key+'0.30');
+}
+part('etk_engine_i4_2.0_petrol.jbeam','santafek_engine_i4_2.5','santafek_engine','Smartstream 1.6 T-GDi petrol engine',hybridPetrol);
+part('etk_engine_i4_2.0_petrol_ecu.jbeam','santafek_engine_i4_2.0_ecu_150','santafek_engine_i4_2.0_ecu','UK hybrid engine management',s=>s.replace('"wastegateStart":5','"wastegateStart":5.5').replace('"revLimiterRPM":6500','"revLimiterRPM":6200'));
+part('santafek_fueltank.jbeam','santafek_fueltank','santafek_fueltank','47-litre PHEV fuel tank',s=>s.replace('50, 0, 50','47, 0, 47').replace('"fuelCapacity": 50','"fuelCapacity": 47'));
+const tr=part(path.join(w,'etk_transmission_stock.jbeam'),'etk_transmission_8A','etk_transmission','UK six-speed hybrid automatic',s=>s.replace('["torqueConverter", "torqueConverter"','["ukmx5HybridCoupler", "torqueConverter"').replace(/"gearRatios":\[[^\]]+\]/,'"gearRatios":[-3.385,0,4.639,2.826,1.841,1.386,1.000,0.772]').replace('"powertrain":','"energyStorage":[["type","name"],["electricBattery","ukTractionBattery"]],\n    "ukTractionBattery":{"batteryCapacity":13.8,"startingCapacity":13.8},\n    "powertrain":'));
+for(const axle of ['F','R']){
+  const id='ukmx5_finaldrive_'+axle;
+  parts.push('"'+id+'":'+JSON.stringify({information:{name:'PHEV 3.648 final drive'},slotType:'etk_finaldrive_'+axle,['differential_'+axle]:{gearRatio:3.648}}));
+  pc.parts['etk_finaldrive_'+axle]=id;
+  part('wheels_'+axle+'_6.jbeam','santafek_whe_'+axle+'3','wheel_'+axle+'_5','Premium 20 x 8.5J alloy',s=>s.replace(/"hubRadius"\s*:\s*0\.276/g,'"hubRadius":0.254').replace(/"hubWidth"\s*:\s*0\.215/g,'"hubWidth":0.2159').replace(/"y":0\.99,\s*"z":0\.99/g,'"y":0.9111,"z":0.9111'));
+  const tire='santafek_tire'+axle.toLowerCase()+'1';
+  part('tires_'+axle+'_18x8_standard.jbeam',tire,tire,'255/45 R20 road tyre',s=>s.replace(/"radius"\s*:\s*0\.38/g,'"radius":0.36875').replace(/"tireWidth"\s*:\s*0\.249/g,'"tireWidth":0.255').replace(/"x":0\.985,\s*"y":0\.997,\s*"z":0\.997/g,'"x":1.0087,"y":0.9675,"z":0.9675'));
+}
+part('santafek_interior.jbeam','santafek_seats_R','santafek_seats_R','UK seven-seat cabin with third row',s=>s.replace('["santafek_seats_R", ["santafek_seats_R", "santafek_floor"]],','["santafek_seats_R", ["santafek_seats_R", "santafek_floor"]],\n         ["ukmx5_santafek_seat_FL", ["santafek_body"]],\n         ["ukmx5_santafek_seat_FR", ["santafek_body"]],'));
+const dash=parts.findIndex(p=>p.startsWith('"ukmx5_santafek_dash_wagon"'));
+parts[dash]=parts[dash].replace('gauges_screen/gauges_screen.html','ukmx5_cluster.html').replace('"signal_L",','"ukBatteryPercent", "ukEVMode", "ukElectricPowerKW", "signal_L",');
+pc.parts.santafek_shifter='santafek_shifter_A';
+pc.licenseName='VX24 HSF';
+fs.writeFileSync(path.join(out,'ukmx5_parts.jbeam'),'{\n'+parts.join(',\n')+'\n}');
+fs.writeFileSync(path.join(out,fileName+'.pc'),JSON.stringify(pc,null,2));
+fs.writeFileSync(path.join(out,'info_'+fileName+'.json'),JSON.stringify({Configuration:name,'Config Type':'Custom','Body Style':'SUV',Drivetrain:'AWD',Transmission:'Automatic',Propulsion:'Hybrid','Fuel Type':'Hybrid',Description:'Personal UK Premium conversion of the 2024 Santa Fe. Right-hand drive, mph instruments, 1.6 T-GDi, charge-depleting 13.8 kWh battery, 72 kW motor, six-speed automatic and 255/45 R20 tyres. Hybrid controls and trim appearance are approximations.',defaultPaintName1:'Zinc',Years:{min:2024,max:2024}},null,2));
+const luaDir=path.join(out,'lua','powertrain');fs.mkdirSync(luaDir,{recursive:true});fs.copyFileSync(path.join(w,'ukmx5HybridCoupler.lua'),path.join(luaDir,'ukmx5HybridCoupler.lua'));
+console.log(parts.length+' UK-specific parts and configuration created.');
