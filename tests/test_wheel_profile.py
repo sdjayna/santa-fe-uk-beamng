@@ -6,6 +6,17 @@ from zipfile import ZipFile
 from moza_profile import SETTINGS,build
 
 class ProfileTest(unittest.TestCase):
+    def test_packaged_preset_matches_tuning(self):
+        preset_path=Path(__file__).resolve().parents[1]/"presets"/"2025-santa-fe-uk-r5-pro.mzpreset"
+        with ZipFile(preset_path) as archive:
+            self.assertIsNone(archive.testzip())
+            self.assertEqual(set(archive.namelist()),{"metadata.json","preset.json"})
+            preset=json.loads(archive.read("preset.json"))
+        self.assertEqual(preset["devices"],["R5 Pro"])
+        self.assertFalse(preset["isOfficial"])
+        for key,value in SETTINGS.items():
+            self.assertEqual(preset["deviceParams"][key],value,key)
+
     def test_new_independent_r5_profile(self):
         with TemporaryDirectory() as tmp:
             source=Path(tmp)/"original.mzpreset"

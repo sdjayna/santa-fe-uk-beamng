@@ -22,7 +22,7 @@ Original project code and illustration are MIT licensed. The conversion reads th
 
 The plate builder downloads the prescribed UK character chart and verifies its SHA-256. For an offline build, add `--glyph-chart` followed by the path to a local copy of the [Schedule 4 chart](https://www.legislation.gov.uk/uksi/2001/561/images/uksi_20010561_en_021).
 
-For a MOZA R5 Pro, run `python moza_profile.py original.mzpreset santa-fe.mzpreset` using a local R5 Pro wheelbase preset as the template. Import the resulting preset in Pit House and set the BeamNG steering binding to 910°. The optional preset is tuned for road-car feel.
+For a MOZA R5 Pro, import the [ready-to-use Santa Fe wheelbase preset](presets/2025-santa-fe-uk-r5-pro.mzpreset) in Pit House and set the BeamNG steering binding to 910°. To preserve extra parameters from another R5 Pro profile, run `python moza_profile.py original.mzpreset santa-fe.mzpreset` with your own template. The optional preset is tuned for road-car feel.
 
 ## Develop
 
