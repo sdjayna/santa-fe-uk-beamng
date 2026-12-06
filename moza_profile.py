@@ -7,6 +7,8 @@ from uuid import uuid4
 from zipfile import ZIP_DEFLATED, ZipFile
 
 NAME = "SANTA FE 2025 UK Premium PHEV - BeamNG"
+# Pit House 1.4.2.7 identifies BeamNG.drive as game 24 in its game-launch log.
+BEAMNG_GAMES = {"24": {"cars": []}}
 SETTINGS = {
     "maximumSteeringAngle": 455, "maximumGameSteeringAngle": 455,
     "gameForceFeedbackStrength": 50, "maximumTorque": 65, "maximumSteeringSpeed": 70,
@@ -29,7 +31,7 @@ def build(source, destination):
     params.update(SETTINGS)
     now = datetime.now().isoformat(timespec="seconds")
     preset.update(id=str(uuid4()), name=NAME, isOfficial=False, lastModified=now,
-                  games={}, gameId=-1, carModels=[], tags=["R5 Pro", "BeamNG.drive"],
+                  games=BEAMNG_GAMES, gameId=-1, carModels=[], tags=["R5 Pro", "BeamNG.drive"],
                   notes={"0":{"0":{"imageNotePath":[], "textNote":"UK plug-in hybrid road-car setup. "
                         "910 degrees lock to lock. Assisted steering feel is an estimate."}}})
     metadata.update(exported_at=now, exported_by="Santa Fe UK conversion kit")

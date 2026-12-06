@@ -14,6 +14,7 @@ class ProfileTest(unittest.TestCase):
             preset=json.loads(archive.read("preset.json"))
         self.assertEqual(preset["devices"],["R5 Pro"])
         self.assertFalse(preset["isOfficial"])
+        self.assertEqual(preset["games"],{"24":{"cars":[]}})
         for key,value in SETTINGS.items():
             self.assertEqual(preset["deviceParams"][key],value,key)
 
@@ -34,6 +35,6 @@ class ProfileTest(unittest.TestCase):
             self.assertEqual(actual["deviceParams"]["maximumSteeringAngle"]*2,910)
             self.assertEqual(actual["deviceParams"]["extra"],17)
             self.assertTrue(actual["deviceParams"]["safeDrivingEnabled"])
-            self.assertFalse(actual["games"])
+            self.assertEqual(actual["games"],{"24":{"cars":[]}})
             with ZipFile(source) as z:
                 self.assertEqual(json.loads(z.read("preset.json")),model)
