@@ -13,8 +13,8 @@ def render():
             try:return ImageFont.truetype(n,size)
             except OSError:pass
         return ImageFont.load_default(size=size)
-    d.text((75,48),"SANTA FE",font=font(85,True),fill="#f3eee4")
-    d.text((81,155),"UK Premium  ·  1.6 T-GDi Plug-in Hybrid 4WD",font=font(31),fill="#d1d7c8")
+    d.text((75,48),"Hyundai SANTA FE",font=font(85,True),fill="#f3eee4")
+    d.text((81,155),"2025 UK Premium  ·  1.6T 253 PS Plug-in Hybrid 4WD  ·  7 seats",font=font(31),fill="#d1d7c8")
     for i in range(28):
         k=25+i;d.ellipse((182-i,540-i/3,1260+i,600+i/3),fill=(k,k+4,k+3))
     d.polygon([(145,445),(156,343),(195,310),(258,283),(738,278),(845,300),(980,373),(1180,385),(1269,413),(1297,475),(1285,539),(1255,552),(166,552),(135,522)],fill="#aa502f",outline="#e1a079",width=3)
@@ -43,4 +43,3 @@ def render():
     out=Path(__file__).parent/"previews"/"uk-premium.jpg"
     im.save(out,quality=93)
 if __name__=="__main__":render()
-

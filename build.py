@@ -7,17 +7,18 @@ import shutil
 import subprocess
 import tempfile
 from zipfile import ZIP_DEFLATED, ZipFile
-from finish import prepare
+from finish import DESCRIPTION, MODEL_TITLE, prepare
 
 ROOT=Path(__file__).resolve().parent
 VEH="vehicles/santafek/"
 PRESET="uk_premium_phev_4wd"
 INPUTS=("santafek.dae","[KR] 2.5 Prestige AWD.pc","santafek_interior.jbeam",
         "santafek_steeringwheels.jbeam","santafek_gauges.jbeam","santafek_suspension_F.jbeam",
-        "etk_engine_i4_2.0_petrol.jbeam","etk_engine_i4_2.0_petrol_ecu.jbeam","santafek_fueltank.jbeam")
+        "etk_engine_i4_2.0_petrol.jbeam","etk_engine_i4_2.0_petrol_ecu.jbeam","santafek_fueltank.jbeam",
+        "santafek_brakes.jbeam")
 
 
-def build(donor, game, output, plate="AB24 CDE", font=None):
+def build(donor, game, output, plate="AB24 CDE", font=None, chart=None):
     node=shutil.which("node")
     if not node: raise ValueError("Install Node.js 22 or newer and reopen the terminal")
     if output.exists(): raise ValueError("Choose an unused output filename")
@@ -52,15 +53,15 @@ def build(donor, game, output, plate="AB24 CDE", font=None):
             with Image.open(ROOT/"previews"/"uk-premium.jpg") as preview:
                 preview.save(car/(PRESET+".png"))
         shutil.copy2(work/"ukmx5_cluster.html",car)
-        prepare(car,plate,font)
+        prepare(car,plate,font,chart)
         metadata=package/"mod_info"/"santa_fe_uk_phev"
         (metadata/"images").mkdir(parents=True)
         shutil.copy2(ROOT/"previews"/"uk-premium.jpg",metadata/"icon.jpg")
         shutil.copy2(ROOT/"previews"/"uk-premium.jpg",metadata/"images"/"uk-premium.jpg")
         (metadata/"info.json").write_text(json.dumps({
-            "title":"Santa Fe UK Premium PHEV","tag_line":"2024 UK right-hand-drive conversion",
-            "authors":["Santa Fe UK project contributors"],"version_string":"0.2.0",
-            "category_title":"Configurations","message":"Requires the KWS 2024 Santa Fe (santafek). Adds the right-hand-drive UK Premium preset, 13.8 kWh battery, six-speed automatic, AWD and mph display.",
+            "title":MODEL_TITLE,"tag_line":"UK Premium plug-in hybrid in Terracotta Orange Solid (ZGE)",
+            "authors":["Santa Fe UK project contributors"],"version_string":"0.3.0",
+            "category_title":"Configurations","message":DESCRIPTION+" Requires the KWS 2024 Santa Fe base vehicle.",
             "via":"https://github.com/sdjayna/santa-fe-uk-beamng"
         },indent=2),encoding="utf-8")
         shutil.copy2(ROOT/"THIRD_PARTY.md",metadata)
@@ -81,7 +82,7 @@ if __name__=="__main__":
     p.add_argument("game",type=Path,help="The BeamNG.drive installation folder containing content/vehicles")
     p.add_argument("output",type=Path,help="New add-on ZIP to create")
     p.add_argument("--plate",default="AB24 CDE",help="UK registration used on both plates")
-    p.add_argument("--font",help="Path to a bold TrueType font")
+    p.add_argument("--font",help="Legacy option accepted for compatibility. Plates use the prescribed UK alphabet.")
+    p.add_argument("--glyph-chart",type=Path,help="Offline copy of the Schedule 4 Part 1 GIF from legislation.gov.uk")
     args=p.parse_args()
-    build(args.donor,args.game,args.output,args.plate.upper(),args.font)
-
+    build(args.donor,args.game,args.output,args.plate.upper(),args.font,args.glyph_chart)
