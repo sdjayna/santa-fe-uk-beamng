@@ -1,5 +1,7 @@
 # Vehicle validation
 
+BeamNG 0.40.6.0 loaded the UK 2025 selector, named ZGE paint and right-hand driver camera on the private Bussage level. The vehicle physics reported six forward gears, 13.8 kWh and four 325 mm brake discs. Each tyre's configured radius was 368.75 mm. The four tyre tread centres in rest coordinates gave 1,750 mm front track, 1,810 mm rear track and 2,770 mm wheelbase. Hyundai's 20-inch figures are 1,637 mm, 1,647 mm and 2,815 mm respectively. The sum of configured node weights was 1,791.34 kg. That diagnostic uses node definitions, so a settled mass measurement including fluids and other runtime contributions is still needed. [Hyundai MY25 UK handbook, vehicle dimensions](https://dmassets.hyundai.com/is/content/hyundaiautoever/SANTA_FE_My25_PHEVpdf)
+
 | System | Baseline | Repeatable driving check |
 | --- | --- | --- |
 | Driver steering input | 455.4° each side in the UK steering rack. Hyundai specifies 2.53 turns. | With linear input on the R5, compare physical rim angle to the cockpit wheel at centre, 45°, 90° and 180° in both directions. Check the virtual wheel graphic separately from road-wheel physics. |
