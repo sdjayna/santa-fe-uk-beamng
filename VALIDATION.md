@@ -2,6 +2,12 @@
 
 BeamNG 0.40.6.0 loaded the UK 2025 selector, named ZGE paint and right-hand driver camera on the private Bussage level. The vehicle physics reported six forward gears, 13.8 kWh and four 325 mm brake discs. Each tyre's configured radius was 368.75 mm. A settled mass measurement including fluids and other runtime contributions is still needed.
 
+## Specification corrections, 6 December 2026
+
+Hyundai UK's April 2024 technical specification gives the 1.6 T-GDi PHEV 4WD engine 160 PS (117.6 kW) at 5,500 rpm and 265 Nm from 1,500 to 3,500 rpm. Combined output is 253 PS (186.1 kW) and 367 Nm. Kerb mass is 2,090-2,145 kg and the turning circle is 11.6 m. [Hyundai UK technical data, April 2024](https://hyundai.news/newsroom/dam/uk/models/20240418_santa_fe_pricing_specs/hyundai-santa-fe-technical-specs-0424.pdf)
+
+The converter replaces the 212 Nm estimate with the 265 Nm curve, adds 185 kg at the body floor for the 13.8 kWh pack and motor, and scales spring and damper rates by 9.6%. The donor's estimated mass plus the ballast is about 2,115 kg, inside Hyundai's 2,090-2,145 kg range. These are modelled values, not measured in game; a settled in-game mass including fluids and runtime contributions is still unmeasured.
+
 ## UK body and running gear
 
 | Dimension | Donor | Fitted UK preset | Measurement |
@@ -25,7 +31,7 @@ BeamNG 0.40.6.0, Small Grid, dry and level. The 2025 UK preset drove more than 4
 | Left | 11.93 m | 11.60 m, 11.60 m |
 | Right | 12.04 m | 11.60 m, 11.60 m |
 
-The rack travels 7.1% farther at left lock and 9.3% farther at right lock than the previous 0.14 travel factor. Separate limits compensate for the donor linkage's directional difference. The wheel reaches 455.4° each way. The wheel-path radius had a standard deviation of 17–24 mm within each verification lap.
+The rack travels 7.1% farther at left lock and 9.3% farther at right lock than the previous 0.14 travel factor. Separate limits compensate for the donor linkage's directional difference. The wheel reaches 455.4° each way. The wheel-path radius had a standard deviation of 17-24 mm within each verification lap.
 
 The calibrated rack completed the same two scripted drives on the private Bussage map. The test vehicle covered 74 m on The Hawthorns at up to 13.7 mph and 47 m on Knapp Lane at up to 10.7 mph, reaching the south side of the underpass. BeamNG recorded zero external damage flags during both runs.
 

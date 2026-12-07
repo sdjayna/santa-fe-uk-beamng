@@ -20,7 +20,9 @@ python build.py "C:\Downloads\santa-fe-2024.zip" "C:\Program Files (x86)\Steam\s
 
 The plate argument accepts a current-format UK registration. Drivers can choose their own locally. The cabin display uses mph. For the game's own UI select the British unit preset. The rack is calibrated to Hyundai's 2.53 steering-wheel turns and 11.6 m kerb-to-kerb turning circle. [Turning measurements](VALIDATION.md)
 
-Original project code and illustration are MIT licensed. The conversion reads the third-party vehicle and stock transmission on your machine. See [credits and redistribution](THIRD_PARTY.md) and [Hyundai UK technical data](https://www.hyundai.news/newsroom/dam/uk/press-kits/hyundai-uk-santa-fe-technical-specifications-0824.pdf).
+Original project code and illustration are MIT licensed. The conversion reads the third-party vehicle and stock transmission on your machine. See [credits and redistribution](THIRD_PARTY.md) and [Hyundai UK technical data, April 2024](https://hyundai.news/newsroom/dam/uk/models/20240418_santa_fe_pricing_specs/hyundai-santa-fe-technical-specs-0424.pdf).
+
+Hyundai UK publishes 265 Nm from 1,500 to 3,500 rpm and a 2,090-2,145 kg kerb mass. The preset adds 185 kg at the body floor for the battery and motor, and scales spring and damper rates by 9.6%. The donor's estimated mass plus the ballast is about 2,115 kg, inside Hyundai's range; the settled in-game mass is still unmeasured.
 
 The plate builder downloads the prescribed UK character chart and verifies its SHA-256. For an offline build, add `--glyph-chart` followed by the path to a local copy of the [Schedule 4 chart](https://www.legislation.gov.uk/uksi/2001/561/images/uksi_20010561_en_021).
 

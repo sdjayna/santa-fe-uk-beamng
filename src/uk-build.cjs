@@ -63,7 +63,7 @@ function calibrateSteeringRack(source) {
 }
 part('santafek_suspension_F.jbeam','santafek_steering','santafek_steering','UK steering rack (2.53 turns)',calibrateSteeringRack);
 function hybridPetrol(s) {
-  const curve='"torque":[["rpm","torque"],[0,0],[500,95],[850,142],[1000,165],[1500,211],[2500,211],[3500,212],[4500,193],[5000,182],[5500,170],[6000,145],[6500,102]],';
+  const curve='"torque":[["rpm","torque"],[0,0],[650,120],[1000,200],[1500,265],[3500,265],[4000,255],[4500,240],[5000,220],[5500,204.2],[6000,175],[6400,120]],';
   return s.replace(/"torque":\[[\s\S]*?\n\s*\],/, curve)
     .replace('"maxRPM":7000','"maxRPM":6400').replace('"uiName":"Engine"','"uiName":"1.6 T-GDi"')
     .replace(/("mainGain":\s*)-12\.5/, '$1-16').replace(/("mainGain":\s*)2\.5/, '$1-12')

@@ -21,6 +21,8 @@ end
 step(5)
 assert(d.ukTestInputs.ukEVMode==1 and d.parent.ignitionCoef==0)
 assert(d.outputTorque1>0 and d.ukBattery.storedEnergy<25000000)
+assert(type(d.ukTestInputs.ukBatteryKWh)=="number")
+assert(d.ukTestInputs.ukBatteryKWh>=6.8 and d.ukTestInputs.ukBatteryKWh<=6.95)
 local start=d.ukBattery.storedEnergy
 d.ukTestInputs.throttle=0
 d.ukTestInputs.brake=.5

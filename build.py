@@ -9,6 +9,7 @@ import tempfile
 from zipfile import ZIP_DEFLATED, ZipFile
 from finish import DESCRIPTION, MODEL_TITLE, prepare
 from geometry import fit
+from realism import ballast, stiffen
 
 ROOT=Path(__file__).resolve().parent
 VEH="vehicles/santafek/"
@@ -51,6 +52,9 @@ def build(donor, game, output, plate="AB24 CDE", font=None, chart=None):
                 if not gain or float(gain[1])!=expected:
                     raise ValueError("Incompatible donor audio definition: "+field)
             fit(original, source, car, PRESET)
+            fitted=car/"ukmx5_fitted_parts.jbeam"
+            fitted.write_text(stiffen(ballast(fitted.read_text(encoding="utf-8"))),
+                              encoding="utf-8")
             from PIL import Image
             with Image.open(ROOT/"previews"/"uk-premium.jpg") as preview:
                 preview.save(car/(PRESET+".png"))

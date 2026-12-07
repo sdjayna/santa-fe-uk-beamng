@@ -56,6 +56,7 @@ local function install(device)
     battery.storedEnergy = min(battery.energyCapacity, max(0, battery.storedEnergy-power*dt))
     d.outputTorque1 = d.outputTorque1 + electric
     e.ukBatteryPercent = 100*soc
+    e.ukBatteryKWh = battery.storedEnergy/3600000
     e.ukElectricPowerKW = work*0.001
     e.ukEVMode = (ready and not hybrid) and 1 or 0
   end
