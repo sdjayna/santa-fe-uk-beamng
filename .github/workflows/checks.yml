@@ -27,6 +27,8 @@ jobs:
           node-version: "22"
       - run: node --check src/uk-build.cjs
       - run: node --check src/uk-cabin.cjs
+      - run: node --check src/uk-dash.cjs
+      - run: node tests/cluster.test.cjs
       - if: runner.os == 'Linux'
         run: |
           sudo apt-get update -qq
@@ -34,6 +36,7 @@ jobs:
           luac5.1 -p src/ukmx5HybridCoupler.lua
           lua5.1 tests/hybrid.lua
   package:
+    needs: test
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -42,8 +45,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
-      - run: python release.py --version 0.4.1
+      - run: python release.py --version 0.4.2
       - uses: actions/upload-artifact@v4
         with:
-          name: Santa-Fe-UK-Converter-v0.4.1
-          path: Santa-Fe-UK-Converter-v0.4.1.zip
+          name: Santa-Fe-UK-Converter-v0.4.2
+          path: Santa-Fe-UK-Converter-v0.4.2.zip

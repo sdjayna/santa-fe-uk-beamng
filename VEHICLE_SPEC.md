@@ -6,7 +6,7 @@ This preset represents the fifth-generation, seven-seat UK Premium with the 253 
 | --- | --- | --- |
 | Body and driving position | Five doors, seven seats, UK right-hand drive | UK driver camera and third row. The converted cabin and seats use donor meshes. |
 | Paint | Terracotta Orange Solid, ZGE | Named non-metallic paint with clear coat. Screen colour depends on lighting and rendering. |
-| Powertrain | 1,598 cc turbocharged four-cylinder petrol, 253 PS / 186.1 kW and 367 Nm combined | Simulated parallel hybrid with a combined assist limit. The petrol torque curve, boost, clutch behaviour and efficiency are estimates. The quoted power is a factory rating. |
+| Powertrain | 1,598 cc turbocharged four-cylinder petrol, 253 PS / 186.1 kW and 367 Nm combined | Simulated parallel hybrid with a combined assist limit. The petrol torque curve is interpolated between Hyundai's published points; turbo boost is not modelled, so the curve is delivered torque. Clutch behaviour and efficiency are estimates. The quoted power is a factory rating. |
 | Electric drive | 13.8 kWh, 72 kW and 304 Nm | Charge is consumed under drive and recovered under braking. The UK preset starts charged. |
 | Transmission | Six-speed automatic, 4WD | Forward ratios 4.639, 2.826, 1.841, 1.386, 1.000, 0.772. Reverse 3.385, final drive 3.648. |
 | Wheels and tyres | 20 × 8.5J, 255/45 R20 | Tyre radius 368.75 mm, section width 255 mm, normal-load cold setting 35 psi per axle. Front and rear sliders operate independently. |

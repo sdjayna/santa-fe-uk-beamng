@@ -2,5 +2,28 @@
 *{box-sizing:border-box}body{margin:0;width:512px;height:256px;overflow:hidden;background:#10191f;color:#eff8fb;font:18px Arial,sans-serif}.panel{height:100%;padding:10px 18px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:22px 72px 20px 20px 20px 20px;gap:3px 14px;align-items:center}.mode{color:#8ee1bd;letter-spacing:2px;font-size:19px}.gear{text-align:right;font-size:19px}.speed{grid-column:1/-1;text-align:center;font-size:70px;line-height:1;letter-spacing:-3px}.speed small{font-size:20px;letter-spacing:0;margin-left:6px;color:#cad6db}.row,.foot{display:flex;justify-content:space-between;font-size:17px;color:#cad6db}.value{color:#eff8fb}.battery{grid-column:1/-1;display:flex;gap:10px;align-items:center;font-size:15px;color:#cad6db}.track{height:7px;flex:1;background:#35424a}.bar{height:100%;background:#81cfb3;width:100%}.fuel{background:#d8b36a}</style>
 <div class="panel"><div id="mode" class="mode">EV</div><div id="gear" class="gear">N</div><div class="speed"><span id="speed">0</span><small>mph</small></div><div class="row"><span>Engine</span><span><span id="rpm" class="value">0</span> rpm</span></div><div class="row"><span>Electric</span><span><span id="power" class="value">0.0</span> kW</span></div><div class="battery"><span>Battery</span><div class="track"><div id="bar" class="bar"></div></div><span id="soc" class="value">100%</span><span id="kwh" class="value">13.8 kWh</span></div><div class="battery"><span>Fuel</span><div class="track"><div id="fuelbar" class="bar fuel"></div></div><span id="fuelpct" class="value">100%</span></div><div class="foot"><span><span id="odo" class="value">0</span> mi</span><span id="temp" class="value">--°C</span></div></div>
 <script>
-const el=id=>document.getElementById(id);function num(value,fallback){const n=Number(value);return Number.isFinite(n)?n:fallback}function updateData(data){const e=data.electrics||{},m=data.customModules||{},env=m.environmentData||{};el('speed').textContent=Math.round(Math.abs(num(e.wheelspeed,0))*2.236936);el('rpm').textContent=Math.round(num(e.rpm,0));const gear=num(e.gear,0);el('gear').textContent=gear===-1?'R':gear===0?'N':String(Math.round(gear));el('mode').textContent=num(e.ukElectricPowerKW,0)<-0.5?'REGEN':num(e.ukEVMode,0)?'EV':'HYBRID';const charge=Math.max(0,Math.min(100,num(e.ukBatteryPercent,0)));el('bar').style.width=charge+'%';el('soc').textContent=Math.round(charge)+'%';const kwh=num(e.ukBatteryKWh,NaN);el('kwh').textContent=(Number.isFinite(kwh)?kwh.toFixed(1):'--')+' kWh';const fuel=Math.max(0,Math.min(100,num(e.fuel,0)*100));el('fuelbar').style.width=fuel+'%';el('fuelpct').textContent=Math.round(fuel)+'%';el('power').textContent=num(e.ukElectricPowerKW,0).toFixed(1);el('odo').textContent=Math.min(999999,num(e.odometer,0)*0.0006215).toFixed(0);const temp=num(env.temperatureEnv,NaN);el('temp').textContent=Number.isFinite(temp)?temp.toFixed(1)+'°C':'--°C'}function setup(){}function updateMode(){}function messageQueue(){}function messageClearById(){}function messageClearAll(){}
+const el=id=>document.getElementById(id),MPH=2.2369362920544,MILES=1609.344;
+function num(value){const n=Number(value);return Number.isFinite(n)?n:null}
+function set(id,text){el(id).textContent=text}
+function updateData(data){
+  const e=data.electrics||{},m=data.customModules||{},env=m.environmentData||{};
+  const speed=num(e.wheelspeed);set('speed',speed===null?'--':String(Math.round(Math.abs(speed)*MPH)));
+  const rpm=num(e.rpmTacho);set('rpm',rpm===null?'--':String(Math.round(rpm)));
+  const gear=e.gear;
+  if(typeof gear==='string'&&gear.trim())set('gear',gear.trim());
+  else{const index=num(e.gearIndex);set('gear',index===null?'--':index<0?'R':index===0?'N':String(Math.round(index)))}
+  const ev=num(e.ukEVMode),power=num(e.ukElectricPowerKW);
+  set('mode',ev===null||power===null?'--':power<-0.5?'REGEN':ev?'EV':'HYBRID');
+  const charge=num(e.ukBatteryPercent);
+  el('bar').style.width=(charge===null?0:Math.max(0,Math.min(100,charge)))+'%';
+  set('soc',charge===null?'--%':Math.round(charge)+'%');
+  const kwh=num(e.ukBatteryKWh);set('kwh',kwh===null?'-- kWh':kwh.toFixed(1)+' kWh');
+  const fuel=num(e.fuel),fuelpct=fuel===null?null:Math.max(0,Math.min(100,fuel*100));
+  el('fuelbar').style.width=(fuelpct===null?0:fuelpct)+'%';
+  set('fuelpct',fuelpct===null?'--%':Math.round(fuelpct)+'%');
+  set('power',power===null?'--':power.toFixed(1));
+  const odo=num(e.odometer);set('odo',odo===null?'--':String(Math.min(999999,Math.floor(odo/MILES))));
+  const temp=num(env.temperatureEnv);set('temp',temp===null?'--°C':temp.toFixed(1)+'°C')
+}
+function setup(){}function updateMode(){}function messageQueue(){}function messageClearById(){}function messageClearAll(){}
 </script></html>

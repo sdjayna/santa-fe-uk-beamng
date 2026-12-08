@@ -1,4 +1,5 @@
 const fs=require('node:fs'),path=require('node:path');
+const {mergeDashModules}=require('./uk-dash.cjs');
 const w=__dirname, v=path.join(w,'vehicle-source'), out=path.join(w,'uk-package','vehicles','santafek');
 const fileName='uk_premium_phev_4wd';
 const pc=JSON.parse(fs.readFileSync(path.join(v,'[KR] 2.5 Prestige AWD.pc')));
@@ -73,7 +74,18 @@ function hybridPetrol(s) {
     .replace(/("(?:starterVolume(?:Exhaust)?|shutOffVolume(?:Engine|Exhaust))":\s*)0\.76/g, (_,key)=>key+'0.30');
 }
 part('etk_engine_i4_2.0_petrol.jbeam','santafek_engine_i4_2.5','santafek_engine','Smartstream 1.6 T-GDi petrol engine',hybridPetrol);
-part('etk_engine_i4_2.0_petrol_ecu.jbeam','santafek_engine_i4_2.0_ecu_150','santafek_engine_i4_2.0_ecu','UK hybrid engine management',s=>s.replace('"wastegateStart":5','"wastegateStart":5.5').replace('"revLimiterRPM":6500','"revLimiterRPM":6200'));
+function zeroBoost(s) {
+  // The published curve is the turbo engine's delivered torque, so the donor
+  // turbo runs fully open and adds no boost on top of it.
+  const fitted = s.replace(/"wastegateStart"\s*:\s*[\d.]+/, '"wastegateStart":0')
+                 .replace(/"wastegateLimit"\s*:\s*[\d.]+/, '"wastegateLimit":0')
+                 .replace('"revLimiterRPM":6500', '"revLimiterRPM":6200');
+  if (!/"wastegateStart"\s*:\s*0\b/.test(fitted) || !/"wastegateLimit"\s*:\s*0\b/.test(fitted)) {
+    throw Error('Donor ECU lacks a numeric wastegateStart and wastegateLimit');
+  }
+  return fitted;
+}
+part('etk_engine_i4_2.0_petrol_ecu.jbeam','santafek_engine_i4_2.0_ecu_150','santafek_engine_i4_2.0_ecu','UK hybrid engine management',zeroBoost);
 part('santafek_fueltank.jbeam','santafek_fueltank','santafek_fueltank','47-litre PHEV fuel tank',s=>s.replace('50, 0, 50','47, 0, 47').replace('"fuelCapacity": 50','"fuelCapacity": 47'));
 const tr=part(path.join(w,'etk_transmission_stock.jbeam'),'etk_transmission_8A','etk_transmission','UK six-speed hybrid automatic',s=>s.replace('["torqueConverter", "torqueConverter"','["ukmx5HybridCoupler", "torqueConverter"').replace(/"gearRatios":\[[^\]]+\]/,'"gearRatios":[-3.385,0,4.639,2.826,1.841,1.386,1.000,0.772]').replace('"powertrain":','"energyStorage":[["type","name"],["electricBattery","ukTractionBattery"]],\n    "ukTractionBattery":{"batteryCapacity":13.8,"startingCapacity":13.8},\n    "powertrain":'));
 for(const axle of ['F','R']){
@@ -96,7 +108,8 @@ for(const axle of ['F','R']){
 }
 part('santafek_interior.jbeam','santafek_seats_R','santafek_seats_R','UK seven-seat cabin with third row',s=>s.replace('["santafek_seats_R", ["santafek_seats_R", "santafek_floor"]],','["santafek_seats_R", ["santafek_seats_R", "santafek_floor"]],\n         ["ukmx5_santafek_seat_FL", ["santafek_body"]],\n         ["ukmx5_santafek_seat_FR", ["santafek_body"]],'));
 const dash=parts.findIndex(p=>p.startsWith('"ukmx5_santafek_dash_wagon"'));
-parts[dash]=parts[dash].replace('gauges_screen/gauges_screen.html','ukmx5_cluster.html').replace('"signal_L",','"ukBatteryPercent", "ukEVMode", "ukElectricPowerKW", "signal_L",');
+if(dash<0) throw Error('Missing UK dashboard part');
+parts[dash]=mergeDashModules(parts[dash].replace('gauges_screen/gauges_screen.html','ukmx5_cluster.html'));
 pc.parts.santafek_shifter='santafek_shifter_A';
 fs.writeFileSync(path.join(out,'ukmx5_parts.jbeam'),'{\n'+parts.join(',\n')+'\n}');
 fs.writeFileSync(path.join(out,fileName+'.pc'),JSON.stringify(pc,null,2));

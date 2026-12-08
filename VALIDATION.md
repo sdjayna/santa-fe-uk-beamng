@@ -1,12 +1,12 @@
 # Vehicle validation
 
-BeamNG 0.40.6.0 loaded the UK 2025 selector, named ZGE paint and right-hand driver camera on the private Bussage level. The vehicle physics reported six forward gears, 13.8 kWh and four 325 mm brake discs. Each tyre's configured radius was 368.75 mm. A settled mass measurement including fluids and other runtime contributions is still needed.
+BeamNG 0.40.6.0 loaded the UK 2025 selector, named ZGE paint and right-hand driver camera on the private Bussage level. The vehicle physics reported six forward gears, 13.8 kWh and four 325 mm brake discs. Each tyre's configured radius was 368.75 mm. These results are from v0.4.1, before the v0.4.2 mass and instrument changes; a repeat on v0.4.2 is pending. A settled mass measurement including fluids and other runtime contributions is still needed.
 
 ## Specification corrections, 6 December 2026
 
 Hyundai UK's April 2024 technical specification gives the 1.6 T-GDi PHEV 4WD engine 160 PS (117.6 kW) at 5,500 rpm and 265 Nm from 1,500 to 3,500 rpm. Combined output is 253 PS (186.1 kW) and 367 Nm. Kerb mass is 2,090-2,145 kg and the turning circle is 11.6 m. [Hyundai UK technical data, April 2024](https://hyundai.news/newsroom/dam/uk/models/20240418_santa_fe_pricing_specs/hyundai-santa-fe-technical-specs-0424.pdf)
 
-The converter replaces the 212 Nm estimate with the 265 Nm curve, adds 185 kg at the body floor for the 13.8 kWh pack and motor, and scales spring and damper rates by 9.6%. The donor's estimated mass plus the ballast is about 2,115 kg, inside Hyundai's 2,090-2,145 kg range. These are modelled values, not measured in game; a settled in-game mass including fluids and runtime contributions is still unmeasured.
+The converter replaces the 212 Nm estimate with a 265 Nm curve interpolated between Hyundai's published points, adds 185 kg at the body floor for the 13.8 kWh pack and motor, and scales spring and damper rates by 9.6%. The scale implies a 1,927 kg donor mass; with the ballast the preset models 2,112 kg, inside Hyundai's 2,090-2,145 kg range. These are modelled values, not measured in game; a settled in-game mass including fluids and runtime contributions is still unmeasured.
 
 ## UK body and running gear
 
